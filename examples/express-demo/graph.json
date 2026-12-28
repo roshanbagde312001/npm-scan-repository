@@ -1,0 +1,38 @@
+{
+  "nodes": [
+    {
+      "id": "GET /api/users/",
+      "type": "route"
+    },
+    {
+      "id": "userController.list",
+      "type": "controller"
+    },
+    {
+      "id": "POST /api/users/register",
+      "type": "route"
+    },
+    {
+      "id": "validateUser",
+      "type": "middleware"
+    },
+    {
+      "id": "userController.register",
+      "type": "controller"
+    }
+  ],
+  "edges": [
+    {
+      "source": "GET /api/users/",
+      "target": "userController.list"
+    },
+    {
+      "source": "POST /api/users/register",
+      "target": "validateUser"
+    },
+    {
+      "source": "validateUser",
+      "target": "userController.register"
+    }
+  ]
+}
