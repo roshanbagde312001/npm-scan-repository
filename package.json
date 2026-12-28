@@ -1,0 +1,11 @@
+{
+  "name": "backend-flow-monorepo",
+  "private": true,
+  "workspaces": [
+    "packages/*",
+    "examples/*"
+  ],
+  "devDependencies": {
+    "@babel/parser": "^8.1.9"
+  }
+}

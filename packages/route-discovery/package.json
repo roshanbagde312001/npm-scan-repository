@@ -1,0 +1,8 @@
+{
+  "name": "@backend-flow/route-discovery",
+  "version": "0.0.1",
+  "main": "src/index.js",
+  "dependencies": {
+    "@babel/parser": "^8.1.9"
+  }
+}

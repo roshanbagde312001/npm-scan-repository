@@ -1,0 +1,15 @@
+{
+  "name": "backend-flow",
+  "version": "0.0.1",
+  "description": "Visual backend documentation for Node.js",
+  "bin": {
+    "backend-flow": "bin/backend-flow.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@backend-flow/route-discovery": "^0.0.1",
+    "@backend-flow/scanner": "^0.0.1"
+  }
+}
