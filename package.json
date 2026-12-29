@@ -6,10 +6,12 @@
     "examples/*"
   ],
   "devDependencies": {
-    "@babel/parser": "^8.1.9"
+    "@babel/parser": "^8.1.9",
+    "rolldown": "^1.6.0"
   },
   "scripts": {
     "test": "node --test tests/*.test.js",
-    "build": "npm run build -w @backend-flow/documentation-ui"
+    "build": "npm run build -w @backend-flow/documentation-ui",
+    "release": "npm test && node scripts/build-package.mjs"
   }
 }

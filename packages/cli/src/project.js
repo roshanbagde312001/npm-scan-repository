@@ -32,7 +32,6 @@ function readProject() {
     })),
     flows,
   };
-  fs.writeFileSync('graph.json', JSON.stringify(graph, null, 2));
 
   return { files, routes, graph, problems };
 }

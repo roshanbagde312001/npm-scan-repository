@@ -9,7 +9,7 @@ import { getCounts, hideCode } from './graph.js';
 
 // Gives null when nothing changed since that version
 async function loadGraph(version) {
-  const response = await fetch(`/graph?version=${version}`);
+  const response = await fetch(`./graph?version=${version}`);
   if (response.status === 204) return null;
   const body = await response.json();
   if (!response.ok) throw new Error(body.error);
@@ -78,7 +78,7 @@ export function App() {
       } catch (problem) {
         if (stopped) return;
         setError(problem instanceof TypeError
-          ? 'Lost the connection. Check that "npx backend-flow start" is still running.'
+          ? 'Lost the connection. Check that your server is still running.'
           : problem.message);
       }
       timer = setTimeout(update, 2000);

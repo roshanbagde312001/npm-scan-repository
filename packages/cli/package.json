@@ -1,12 +1,13 @@
 {
   "name": "backend-flow",
   "version": "0.0.1",
-  "description": "Visual backend documentation for Node.js",
+  "description": "See your Express backend as flowcharts: routes, middleware, conditions and database calls",
+  "main": "src/index.js",
   "bin": {
     "backend-flow": "bin/backend-flow.js"
   },
   "engines": {
-    "node": ">=20"
+    "node": "^22.18.0 || >=24.11.0"
   },
   "dependencies": {
     "@backend-flow/code-reader": "^0.0.1",
@@ -16,5 +17,15 @@
     "@backend-flow/route-discovery": "^0.0.1",
     "@backend-flow/scanner": "^0.0.1",
     "express": "^5.3.0"
-  }
+  },
+  "keywords": [
+    "express",
+    "nodejs",
+    "backend",
+    "flowchart",
+    "diagram",
+    "documentation",
+    "routes",
+    "visualization"
+  ]
 }
