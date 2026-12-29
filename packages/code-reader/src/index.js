@@ -22,12 +22,21 @@ function readModule(file) {
 
   const code = fs.readFileSync(file, 'utf8');
   let tree;
+  let problem = null;
   try {
     tree = parse(code, { sourceType: 'unambiguous', plugins: ['jsx'] });
   } catch (error) {
-    throw new Error(`Could not read ${path.relative(process.cwd(), file)}: ${error.message}`);
+    // Not valid JavaScript, so skip this file and keep reading the others.
+    // While the dashboard is open, use the last version of the file that worked.
+    problem = `Could not read ${path.relative(process.cwd(), file)}: ${error.message}`;
+    if (saved) {
+      const module = { ...saved.module, problem };
+      cache.set(file, { time, module });
+      return module;
+    }
+    tree = parse('');
   }
-  const module = { file, code, tree, locals: new Map(), imports: new Map(), exports: new Map(), whole: null };
+  const module = { file, code, tree, locals: new Map(), imports: new Map(), exports: new Map(), whole: null, problem };
   tree.program.body.forEach((statement) => readStatement(statement, module));
   cache.set(file, { time, module });
   return module;

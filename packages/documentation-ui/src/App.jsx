@@ -148,7 +148,7 @@ export function App() {
           </button>
         </header>
 
-        {warning && <p className="warning" role="status"><strong>Showing the last working version.</strong> {warning}</p>}
+        {warning && <p className="warning" role="status"><strong>Some parts may be missing or out of date.</strong> {warning}</p>}
 
         {page === 'endpoints' ? (
           <main className="content"><EndpointTable graph={graph} onOpen={openFlow} /></main>

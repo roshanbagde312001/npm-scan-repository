@@ -1,7 +1,10 @@
 // Run with: npm test
 const test = require('node:test');
 const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const os = require('node:os');
 const path = require('node:path');
+const { readModule } = require('@backend-flow/code-reader');
 const { findFiles } = require('@backend-flow/scanner');
 const { findRoutes } = require('@backend-flow/route-discovery');
 const { buildFlow } = require('@backend-flow/flow-analyzer');
@@ -126,4 +129,26 @@ test('opens a list of middleware saved in a variable', () => {
   assert.deepEqual(after(flow, 'checks.first'), ['next() > checks.second']);
   assert.deepEqual(after(flow, '!req.ok'), ['Yes > Response 403', 'No > inline handler']);
   assert.deepEqual(after(flow, 'ok'), ['Response']);
+});
+
+test('skips a file that is not JavaScript, and keeps the last version that worked', () => {
+  const folder = fs.mkdtempSync(path.join(os.tmpdir(), 'backend-flow-'));
+  const app = path.join(folder, 'app.js');
+  const notes = path.join(folder, 'notes.js');
+  const paths = () => findRoutes([app, notes]).map((route) => route.path);
+  try {
+    fs.writeFileSync(app, "const app = require('express')();\napp.get('/ok', (req, res) => res.send('ok'));\n");
+    fs.writeFileSync(notes, 'departments\n  get /departments\n  Department{ id integer }\n');
+    assert.deepEqual(paths(), ['/ok']);
+    assert.match(readModule(notes).problem, /Could not read .*notes\.js/);
+    assert.equal(readModule(app).problem, null);
+
+    // A mistake while typing must not remove the routes
+    fs.writeFileSync(app, 'const app = = 1;');
+    fs.utimesSync(app, new Date(), new Date(Date.now() + 5000));
+    assert.deepEqual(paths(), ['/ok']);
+    assert.match(readModule(app).problem, /app\.js/);
+  } finally {
+    fs.rmSync(folder, { recursive: true });
+  }
 });

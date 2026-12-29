@@ -9,6 +9,7 @@
     "node": ">=20"
   },
   "dependencies": {
+    "@backend-flow/code-reader": "^0.0.1",
     "@backend-flow/documentation-ui": "^0.0.1",
     "@backend-flow/flow-analyzer": "^0.0.1",
     "@backend-flow/graph-engine": "^0.0.1",

@@ -69,28 +69,28 @@
       "name": "GET /graph",
       "type": "route",
       "file": "packages/cli/src/start.js",
-      "line": 39
+      "line": 48
     },
     {
-      "id": "packages/cli/src/start.js:1187",
+      "id": "packages/cli/src/start.js:1526",
       "name": "inline handler",
       "type": "controller",
       "file": "packages/cli/src/start.js",
-      "line": 39
+      "line": 48
     },
     {
-      "id": "packages/cli/src/start.js:596",
+      "id": "packages/cli/src/start.js:627",
       "name": "refresh",
       "type": "helper",
       "file": "packages/cli/src/start.js",
-      "line": 16
+      "line": 17
     },
     {
-      "id": "packages/cli/src/project.js:1307",
+      "id": "packages/cli/src/project.js:1515",
       "name": "getFingerprint",
       "type": "helper",
       "file": "packages/cli/src/project.js",
-      "line": 37
+      "line": 41
     },
     {
       "id": "package:@backend-flow/scanner",
@@ -98,11 +98,11 @@
       "type": "library"
     },
     {
-      "id": "packages/cli/src/project.js:326",
+      "id": "packages/cli/src/project.js:387",
       "name": "readProject",
       "type": "helper",
       "file": "packages/cli/src/project.js",
-      "line": 8
+      "line": 9
     },
     {
       "id": "package:@backend-flow/route-discovery",
@@ -112,6 +112,11 @@
     {
       "id": "package:@backend-flow/flow-analyzer",
       "name": "@backend-flow/flow-analyzer",
+      "type": "library"
+    },
+    {
+      "id": "package:@backend-flow/code-reader",
+      "name": "@backend-flow/code-reader",
       "type": "library"
     },
     {
@@ -173,46 +178,51 @@
     },
     {
       "source": "GET /graph",
-      "target": "packages/cli/src/start.js:1187",
+      "target": "packages/cli/src/start.js:1526",
       "route": "GET /graph"
     },
     {
-      "source": "packages/cli/src/start.js:1187",
-      "target": "packages/cli/src/start.js:596",
+      "source": "packages/cli/src/start.js:1526",
+      "target": "packages/cli/src/start.js:627",
       "route": "GET /graph"
     },
     {
-      "source": "packages/cli/src/start.js:596",
-      "target": "packages/cli/src/project.js:1307",
+      "source": "packages/cli/src/start.js:627",
+      "target": "packages/cli/src/project.js:1515",
       "route": "GET /graph"
     },
     {
-      "source": "packages/cli/src/project.js:1307",
+      "source": "packages/cli/src/project.js:1515",
       "target": "package:@backend-flow/scanner",
       "route": "GET /graph"
     },
     {
-      "source": "packages/cli/src/start.js:596",
-      "target": "packages/cli/src/project.js:326",
+      "source": "packages/cli/src/start.js:627",
+      "target": "packages/cli/src/project.js:387",
       "route": "GET /graph"
     },
     {
-      "source": "packages/cli/src/project.js:326",
+      "source": "packages/cli/src/project.js:387",
       "target": "package:@backend-flow/scanner",
       "route": "GET /graph"
     },
     {
-      "source": "packages/cli/src/project.js:326",
+      "source": "packages/cli/src/project.js:387",
       "target": "package:@backend-flow/route-discovery",
       "route": "GET /graph"
     },
     {
-      "source": "packages/cli/src/project.js:326",
+      "source": "packages/cli/src/project.js:387",
       "target": "package:@backend-flow/flow-analyzer",
       "route": "GET /graph"
     },
     {
-      "source": "packages/cli/src/project.js:326",
+      "source": "packages/cli/src/project.js:387",
+      "target": "package:@backend-flow/code-reader",
+      "route": "GET /graph"
+    },
+    {
+      "source": "packages/cli/src/project.js:387",
       "target": "package:@backend-flow/graph-engine",
       "route": "GET /graph"
     }
@@ -263,7 +273,7 @@
       "method": "GET",
       "path": "/graph",
       "file": "packages/cli/src/start.js",
-      "line": 39,
+      "line": 48,
       "middleware": [],
       "controller": "inline handler"
     }
@@ -648,14 +658,14 @@
           "type": "route",
           "name": "GET /graph",
           "file": "packages/cli/src/start.js",
-          "line": 39
+          "line": 48
         },
         {
           "id": "n1",
           "name": "express.static(uiFolder)",
           "type": "middleware",
           "file": "packages/cli/src/start.js",
-          "line": 36,
+          "line": 45,
           "note": "From the package express"
         },
         {
@@ -663,14 +673,14 @@
           "name": "inline handler",
           "type": "controller",
           "file": "packages/cli/src/start.js",
-          "line": 39
+          "line": 48
         },
         {
           "id": "n3",
           "type": "helper",
           "name": "refresh",
           "file": "packages/cli/src/start.js",
-          "line": 16,
+          "line": 17,
           "code": "refresh()"
         },
         {
@@ -678,7 +688,7 @@
           "type": "helper",
           "name": "getFingerprint",
           "file": "packages/cli/src/project.js",
-          "line": 37,
+          "line": 41,
           "code": "getFingerprint()"
         },
         {
@@ -687,7 +697,7 @@
           "name": "findFiles",
           "note": "Package @backend-flow/scanner",
           "file": "packages/cli/src/project.js",
-          "line": 38,
+          "line": 42,
           "code": "findFiles(process.cwd())"
         },
         {
@@ -695,7 +705,7 @@
           "type": "condition",
           "name": "fingerprint === lastFingerprint",
           "file": "packages/cli/src/start.js",
-          "line": 18,
+          "line": 19,
           "code": "if (fingerprint === lastFingerprint)"
         },
         {
@@ -703,7 +713,7 @@
           "type": "code",
           "name": "Code",
           "file": "packages/cli/src/start.js",
-          "line": 19,
+          "line": 20,
           "code": "lastFingerprint = fingerprint;\nversion = Date.now();"
         },
         {
@@ -711,14 +721,14 @@
           "type": "try",
           "name": "Try",
           "file": "packages/cli/src/start.js",
-          "line": 22
+          "line": 23
         },
         {
           "id": "n9",
           "type": "helper",
           "name": "readProject",
           "file": "packages/cli/src/project.js",
-          "line": 8,
+          "line": 9,
           "code": "readProject()"
         },
         {
@@ -727,7 +737,7 @@
           "name": "findFiles",
           "note": "Package @backend-flow/scanner",
           "file": "packages/cli/src/project.js",
-          "line": 9,
+          "line": 10,
           "code": "findFiles(process.cwd())"
         },
         {
@@ -735,7 +745,7 @@
           "type": "code",
           "name": "Code",
           "file": "packages/cli/src/project.js",
-          "line": 10,
+          "line": 11,
           "code": "const flows = {};\nconst routes = [];"
         },
         {
@@ -744,7 +754,7 @@
           "name": "findRoutes",
           "note": "Package @backend-flow/route-discovery",
           "file": "packages/cli/src/project.js",
-          "line": 13,
+          "line": 14,
           "code": "findRoutes(files)"
         },
         {
@@ -752,7 +762,7 @@
           "type": "loop",
           "name": "For each: findRoutes(files)",
           "file": "packages/cli/src/project.js",
-          "line": 13,
+          "line": 14,
           "code": "for (const found of findRoutes(files)) {\n  const id = `${found.method.toUpperCase()} ${found.path}`;\n  if (flows[id]) continue; // Express uses the first route with this address\n  const { nodes, edges, calls, handlers } = buildFlow(found);\n  flows[id] = { nodes, edges };\n  routes.push({ id, method: found.method.toUpperCase(), path: found.path, file: found.file, line: found.line, handlers, calls });\n}"
         },
         {
@@ -760,7 +770,7 @@
           "type": "code",
           "name": "Code",
           "file": "packages/cli/src/project.js",
-          "line": 14,
+          "line": 15,
           "code": "const id = `${found.method.toUpperCase()} ${found.path}`;"
         },
         {
@@ -768,7 +778,7 @@
           "type": "condition",
           "name": "flows[id]",
           "file": "packages/cli/src/project.js",
-          "line": 15,
+          "line": 16,
           "code": "if (flows[id])"
         },
         {
@@ -777,7 +787,7 @@
           "name": "buildFlow",
           "note": "Package @backend-flow/flow-analyzer",
           "file": "packages/cli/src/project.js",
-          "line": 16,
+          "line": 17,
           "code": "buildFlow(found)"
         },
         {
@@ -785,77 +795,118 @@
           "type": "code",
           "name": "Code",
           "file": "packages/cli/src/project.js",
-          "line": 17,
+          "line": 18,
           "code": "flows[id] = { nodes, edges };\nroutes.push({ id, method: found.method.toUpperCase(), path: found.path, file: found.file, line: found.line, handlers, calls });"
         },
         {
           "id": "n18",
+          "type": "loop",
+          "name": "For each item: files.map",
+          "file": "packages/cli/src/project.js",
+          "line": 23,
+          "code": "files.map((file) => readModule(file).problem)"
+        },
+        {
+          "id": "n19",
+          "type": "library",
+          "name": "readModule",
+          "note": "Package @backend-flow/code-reader",
+          "file": "packages/cli/src/project.js",
+          "line": 23,
+          "code": "readModule(file)"
+        },
+        {
+          "id": "n20",
           "type": "library",
           "name": "buildGraph",
           "note": "Package @backend-flow/graph-engine",
           "file": "packages/cli/src/project.js",
-          "line": 23,
+          "line": 27,
           "code": "buildGraph(routes)"
         },
         {
-          "id": "n19",
+          "id": "n21",
           "type": "code",
           "name": "Code",
           "file": "packages/cli/src/project.js",
-          "line": 31,
-          "code": "fs.writeFileSync('graph.json', JSON.stringify(graph, null, 2));\nreturn { files, routes, graph };\nlastGraph = graph;\nproblem = null;\nconsole.log('Graph updated:', routes.length, 'routes');"
+          "line": 35,
+          "code": "fs.writeFileSync('graph.json', JSON.stringify(graph, null, 2));\nreturn { files, routes, graph, problems };\nlastGraph = graph;\nproblem = problems.join('\\n') || null;"
         },
         {
-          "id": "n20",
+          "id": "n22",
+          "type": "condition",
+          "name": "problem",
+          "file": "packages/cli/src/start.js",
+          "line": 27,
+          "code": "if (problem)"
+        },
+        {
+          "id": "n23",
+          "type": "code",
+          "name": "Code",
+          "file": "packages/cli/src/start.js",
+          "line": 27,
+          "code": "console.warn(problem);"
+        },
+        {
+          "id": "n24",
           "type": "code",
           "name": "Code",
           "file": "packages/cli/src/start.js",
           "line": 28,
+          "code": "console.log('Graph updated:', routes.length, 'routes');"
+        },
+        {
+          "id": "n25",
+          "type": "code",
+          "name": "Code",
+          "file": "packages/cli/src/start.js",
+          "line": 30,
           "code": "problem = error.message;\nconsole.error(problem);"
         },
         {
-          "id": "n21",
+          "id": "n26",
           "type": "condition",
           "name": "!lastGraph",
           "file": "packages/cli/src/start.js",
-          "line": 42,
+          "line": 51,
           "code": "if (!lastGraph)"
         },
         {
-          "id": "n22",
+          "id": "n27",
           "type": "response",
           "name": "Response 500",
           "status": 500,
           "note": "res.json()",
           "file": "packages/cli/src/start.js",
-          "line": 43,
+          "line": 52,
           "code": "res.status(500).json({error:problem})"
         },
         {
-          "id": "n23",
+          "id": "n28",
           "type": "condition",
           "name": "Number(req.query.version) === version",
           "file": "packages/cli/src/start.js",
-          "line": 47,
+          "line": 56,
           "code": "if (Number(req.query.version) === version)"
         },
         {
-          "id": "n24",
+          "id": "n29",
           "type": "response",
           "name": "Response 204",
           "status": 204,
           "note": "res.end()",
           "file": "packages/cli/src/start.js",
-          "line": 48,
+          "line": 57,
           "code": "res.status(204).end()"
         },
         {
-          "id": "n25",
+          "id": "n30",
           "type": "response",
           "name": "Response",
           "note": "res.json()",
           "file": "packages/cli/src/start.js",
-          "line": 51,
+          "line": 60,
           "code": "res.json({...lastGraph,problem,version})"
         }
       ],
@@ -947,44 +998,76 @@
         },
         {
           "source": "n18",
-          "target": "n19"
-        },
-        {
-          "source": "n8",
-          "target": "n20",
-          "label": "on error"
+          "target": "n19",
+          "label": "each"
         },
         {
           "source": "n19",
-          "target": "n21"
+          "target": "n18"
+        },
+        {
+          "source": "n18",
+          "target": "n20",
+          "label": "done"
         },
         {
           "source": "n20",
           "target": "n21"
         },
         {
-          "source": "n6",
-          "target": "n21",
-          "label": "Yes"
+          "source": "n21",
+          "target": "n22"
         },
         {
-          "source": "n21",
-          "target": "n22",
-          "label": "Yes"
-        },
-        {
-          "source": "n21",
+          "source": "n22",
           "target": "n23",
+          "label": "Yes"
+        },
+        {
+          "source": "n23",
+          "target": "n24"
+        },
+        {
+          "source": "n22",
+          "target": "n24",
           "label": "No"
         },
         {
-          "source": "n23",
-          "target": "n24",
+          "source": "n8",
+          "target": "n25",
+          "label": "on error"
+        },
+        {
+          "source": "n24",
+          "target": "n26"
+        },
+        {
+          "source": "n25",
+          "target": "n26"
+        },
+        {
+          "source": "n6",
+          "target": "n26",
           "label": "Yes"
         },
         {
-          "source": "n23",
-          "target": "n25",
+          "source": "n26",
+          "target": "n27",
+          "label": "Yes"
+        },
+        {
+          "source": "n26",
+          "target": "n28",
+          "label": "No"
+        },
+        {
+          "source": "n28",
+          "target": "n29",
+          "label": "Yes"
+        },
+        {
+          "source": "n28",
+          "target": "n30",
           "label": "No"
         }
       ]

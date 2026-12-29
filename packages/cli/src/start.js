@@ -1,5 +1,6 @@
 const express = require('express')
 
+const fs = require("node:fs");
 const path = require("node:path");
 const { readProject, getFingerprint } = require('./project');
 
@@ -20,14 +21,22 @@ function refresh(){
     version = Date.now();
 
     try{
-        const { routes, graph } = readProject();
+        const { routes, graph, problems } = readProject();
         lastGraph = graph;
-        problem = null;
+        problem = problems.join('\n') || null;
+        if(problem) console.warn(problem);
         console.log('Graph updated:', routes.length, 'routes');
     }catch(error){
         problem = error.message;
         console.error(problem);
     }
+}
+
+// Uses dashboard.port from backend-flow.config.js, or 4000
+function getPort(){
+    const file = path.resolve('backend-flow.config.js');
+    if(!fs.existsSync(file)) return 4000;
+    return require(file).dashboard?.port ?? 4000;
 }
 
 function start(){
@@ -51,8 +60,15 @@ function start(){
         res.json({...lastGraph,problem,version});
     })
 
-    app.listen(4000,'127.0.0.1',()=>{
-        console.log('Open http://localhost:4000')
+    const port = getPort();
+    app.listen(port,'127.0.0.1',(error)=>{
+        if(error){
+            const reason = error.code === 'EADDRINUSE' ? `Port ${port} is already in use.` : error.message;
+            console.error(reason, 'Stop the other program, or change dashboard.port in backend-flow.config.js');
+            process.exitCode = 1;
+            return;
+        }
+        console.log('Open http://localhost:' + port)
     })
 }
 

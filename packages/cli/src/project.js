@@ -1,6 +1,7 @@
 // Reads the project's code and builds its graph
 const fs = require('node:fs');
 const { findFiles } = require('@backend-flow/scanner');
+const { readModule } = require('@backend-flow/code-reader');
 const { findRoutes } = require('@backend-flow/route-discovery');
 const { buildFlow } = require('@backend-flow/flow-analyzer');
 const { buildGraph } = require('@backend-flow/graph-engine');
@@ -18,6 +19,9 @@ function readProject() {
     routes.push({ id, method: found.method.toUpperCase(), path: found.path, file: found.file, line: found.line, handlers, calls });
   }
 
+  // Files that are not valid JavaScript were skipped
+  const problems = files.map((file) => readModule(file).problem).filter(Boolean);
+
   const graph = {
     root: process.cwd(),
     ...buildGraph(routes),
@@ -30,7 +34,7 @@ function readProject() {
   };
   fs.writeFileSync('graph.json', JSON.stringify(graph, null, 2));
 
-  return { files, routes, graph };
+  return { files, routes, graph, problems };
 }
 
 // A text that changes when any file is added, removed or saved
