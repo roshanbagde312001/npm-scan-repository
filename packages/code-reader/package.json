@@ -1,0 +1,9 @@
+{
+  "name": "@backend-flow/code-reader",
+  "version": "0.0.1",
+  "description": "Reads a file and finds what its names, imports and exports mean",
+  "main": "src/index.js",
+  "dependencies": {
+    "@babel/parser": "^8.1.9"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "name": "@backend-flow/flow-analyzer",
+  "version": "0.0.1",
+  "description": "Follows the code behind a route and turns it into a flowchart",
+  "main": "src/index.js",
+  "dependencies": {
+    "@backend-flow/code-reader": "^0.0.1"
+  }
+}

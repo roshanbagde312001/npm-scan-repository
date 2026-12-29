@@ -3,12 +3,13 @@
 const pkg = require('../package.json');
 const { init } = require('../src/init');
 const { scan } = require('../src/scan');     // ← new line
+const { start } = require('../src/start');
 
 const commands = {
   '--version': () => console.log(pkg.version),
   init,
   scan,                                      // ← changed line
-  start: () => console.log('TODO: start the dashboard'),
+  start,
 };
 
 

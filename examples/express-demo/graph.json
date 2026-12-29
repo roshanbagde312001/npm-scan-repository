@@ -1,38 +1,536 @@
 {
+  "root": "/home/roshan-bagde/Videos/node js libary /backend-flow/examples/express-demo",
   "nodes": [
     {
       "id": "GET /api/users/",
-      "type": "route"
+      "name": "GET /api/users/",
+      "type": "route",
+      "file": "src/routes/user.routes.js",
+      "line": 7
     },
     {
-      "id": "userController.list",
-      "type": "controller"
+      "id": "src/controllers/user.controller.js:73",
+      "name": "userController.list",
+      "type": "controller",
+      "file": "src/controllers/user.controller.js",
+      "line": 3
+    },
+    {
+      "id": "src/services/user.service.js:37",
+      "name": "userService.findAll",
+      "type": "service",
+      "file": "src/services/user.service.js",
+      "line": 3
+    },
+    {
+      "id": "POST /api/users/",
+      "name": "POST /api/users/",
+      "type": "route",
+      "file": "src/routes/user.routes.js",
+      "line": 8
     },
     {
       "id": "POST /api/users/register",
-      "type": "route"
+      "name": "POST /api/users/register",
+      "type": "route",
+      "file": "src/routes/user.routes.js",
+      "line": 9
     },
     {
-      "id": "validateUser",
-      "type": "middleware"
+      "id": "src/middleware/validateUser.js:17",
+      "name": "validateUser",
+      "type": "middleware",
+      "file": "src/middleware/validateUser.js",
+      "line": 1
     },
     {
-      "id": "userController.register",
-      "type": "controller"
+      "id": "src/controllers/user.controller.js:147",
+      "name": "userController.register",
+      "type": "controller",
+      "file": "src/controllers/user.controller.js",
+      "line": 7
+    },
+    {
+      "id": "src/services/user.service.js:68",
+      "name": "userService.create",
+      "type": "service",
+      "file": "src/services/user.service.js",
+      "line": 5
+    },
+    {
+      "id": "POST /api/users/deleted",
+      "name": "POST /api/users/deleted",
+      "type": "route",
+      "file": "src/routes/user.routes.js",
+      "line": 10
     }
   ],
   "edges": [
     {
       "source": "GET /api/users/",
-      "target": "userController.list"
+      "target": "src/controllers/user.controller.js:73",
+      "route": "GET /api/users/"
+    },
+    {
+      "source": "src/controllers/user.controller.js:73",
+      "target": "src/services/user.service.js:37",
+      "route": "GET /api/users/"
+    },
+    {
+      "source": "POST /api/users/",
+      "target": "src/controllers/user.controller.js:73",
+      "route": "POST /api/users/"
+    },
+    {
+      "source": "src/controllers/user.controller.js:73",
+      "target": "src/services/user.service.js:37",
+      "route": "POST /api/users/"
     },
     {
       "source": "POST /api/users/register",
-      "target": "validateUser"
+      "target": "src/middleware/validateUser.js:17",
+      "route": "POST /api/users/register"
     },
     {
-      "source": "validateUser",
-      "target": "userController.register"
+      "source": "src/middleware/validateUser.js:17",
+      "target": "src/controllers/user.controller.js:147",
+      "route": "POST /api/users/register"
+    },
+    {
+      "source": "src/controllers/user.controller.js:147",
+      "target": "src/services/user.service.js:68",
+      "route": "POST /api/users/register"
+    },
+    {
+      "source": "POST /api/users/deleted",
+      "target": "src/middleware/validateUser.js:17",
+      "route": "POST /api/users/deleted"
+    },
+    {
+      "source": "src/middleware/validateUser.js:17",
+      "target": "src/controllers/user.controller.js:147",
+      "route": "POST /api/users/deleted"
+    },
+    {
+      "source": "src/controllers/user.controller.js:147",
+      "target": "src/services/user.service.js:68",
+      "route": "POST /api/users/deleted"
     }
-  ]
+  ],
+  "routes": [
+    {
+      "id": "GET /api/users/",
+      "method": "GET",
+      "path": "/api/users/",
+      "file": "src/routes/user.routes.js",
+      "line": 7,
+      "middleware": [],
+      "controller": "userController.list"
+    },
+    {
+      "id": "POST /api/users/",
+      "method": "POST",
+      "path": "/api/users/",
+      "file": "src/routes/user.routes.js",
+      "line": 8,
+      "middleware": [],
+      "controller": "userController.list"
+    },
+    {
+      "id": "POST /api/users/register",
+      "method": "POST",
+      "path": "/api/users/register",
+      "file": "src/routes/user.routes.js",
+      "line": 9,
+      "middleware": [
+        "validateUser"
+      ],
+      "controller": "userController.register"
+    },
+    {
+      "id": "POST /api/users/deleted",
+      "method": "POST",
+      "path": "/api/users/deleted",
+      "file": "src/routes/user.routes.js",
+      "line": 10,
+      "middleware": [
+        "validateUser"
+      ],
+      "controller": "userController.register"
+    }
+  ],
+  "flows": {
+    "GET /api/users/": {
+      "nodes": [
+        {
+          "id": "n0",
+          "type": "route",
+          "name": "GET /api/users/",
+          "file": "src/routes/user.routes.js",
+          "line": 7
+        },
+        {
+          "id": "n1",
+          "name": "express.json()",
+          "type": "middleware",
+          "file": "src/server.js",
+          "line": 5,
+          "note": "From the package express"
+        },
+        {
+          "id": "n2",
+          "name": "userController.list",
+          "type": "controller",
+          "file": "src/controllers/user.controller.js",
+          "line": 3
+        },
+        {
+          "id": "n3",
+          "type": "service",
+          "name": "userService.findAll",
+          "file": "src/services/user.service.js",
+          "line": 3,
+          "code": "userService.findAll()"
+        },
+        {
+          "id": "n4",
+          "type": "code",
+          "name": "Code",
+          "file": "src/services/user.service.js",
+          "line": 3,
+          "code": "users"
+        },
+        {
+          "id": "n5",
+          "type": "response",
+          "name": "Response",
+          "note": "res.json()",
+          "file": "src/controllers/user.controller.js",
+          "line": 4,
+          "code": "res.json(userService.findAll())"
+        }
+      ],
+      "edges": [
+        {
+          "source": "n0",
+          "target": "n1"
+        },
+        {
+          "source": "n1",
+          "target": "n2"
+        },
+        {
+          "source": "n2",
+          "target": "n3"
+        },
+        {
+          "source": "n3",
+          "target": "n4"
+        },
+        {
+          "source": "n4",
+          "target": "n5"
+        }
+      ]
+    },
+    "POST /api/users/": {
+      "nodes": [
+        {
+          "id": "n0",
+          "type": "route",
+          "name": "POST /api/users/",
+          "file": "src/routes/user.routes.js",
+          "line": 8
+        },
+        {
+          "id": "n1",
+          "name": "express.json()",
+          "type": "middleware",
+          "file": "src/server.js",
+          "line": 5,
+          "note": "From the package express"
+        },
+        {
+          "id": "n2",
+          "name": "userController.list",
+          "type": "controller",
+          "file": "src/controllers/user.controller.js",
+          "line": 3
+        },
+        {
+          "id": "n3",
+          "type": "service",
+          "name": "userService.findAll",
+          "file": "src/services/user.service.js",
+          "line": 3,
+          "code": "userService.findAll()"
+        },
+        {
+          "id": "n4",
+          "type": "code",
+          "name": "Code",
+          "file": "src/services/user.service.js",
+          "line": 3,
+          "code": "users"
+        },
+        {
+          "id": "n5",
+          "type": "response",
+          "name": "Response",
+          "note": "res.json()",
+          "file": "src/controllers/user.controller.js",
+          "line": 4,
+          "code": "res.json(userService.findAll())"
+        }
+      ],
+      "edges": [
+        {
+          "source": "n0",
+          "target": "n1"
+        },
+        {
+          "source": "n1",
+          "target": "n2"
+        },
+        {
+          "source": "n2",
+          "target": "n3"
+        },
+        {
+          "source": "n3",
+          "target": "n4"
+        },
+        {
+          "source": "n4",
+          "target": "n5"
+        }
+      ]
+    },
+    "POST /api/users/register": {
+      "nodes": [
+        {
+          "id": "n0",
+          "type": "route",
+          "name": "POST /api/users/register",
+          "file": "src/routes/user.routes.js",
+          "line": 9
+        },
+        {
+          "id": "n1",
+          "name": "express.json()",
+          "type": "middleware",
+          "file": "src/server.js",
+          "line": 5,
+          "note": "From the package express"
+        },
+        {
+          "id": "n2",
+          "name": "validateUser",
+          "type": "middleware",
+          "file": "src/middleware/validateUser.js",
+          "line": 1
+        },
+        {
+          "id": "n3",
+          "type": "condition",
+          "name": "!req.body?.email",
+          "file": "src/middleware/validateUser.js",
+          "line": 2,
+          "code": "if (!req.body?.email)"
+        },
+        {
+          "id": "n4",
+          "type": "response",
+          "name": "Response 400",
+          "status": 400,
+          "note": "res.json()",
+          "file": "src/middleware/validateUser.js",
+          "line": 3,
+          "code": "res.status(400).json({ error: 'email is required' })"
+        },
+        {
+          "id": "n5",
+          "name": "userController.register",
+          "type": "controller",
+          "file": "src/controllers/user.controller.js",
+          "line": 7
+        },
+        {
+          "id": "n6",
+          "type": "service",
+          "name": "userService.create",
+          "file": "src/services/user.service.js",
+          "line": 5,
+          "code": "userService.create(req.body.email)"
+        },
+        {
+          "id": "n7",
+          "type": "code",
+          "name": "Code",
+          "file": "src/services/user.service.js",
+          "line": 6,
+          "code": "const user = { id: users.length + 1, email };\nusers.push(user);\nreturn user;"
+        },
+        {
+          "id": "n8",
+          "type": "response",
+          "name": "Response 201",
+          "status": 201,
+          "note": "res.json()",
+          "file": "src/controllers/user.controller.js",
+          "line": 8,
+          "code": "res.status(201).json(userService.create(req.body.email))"
+        }
+      ],
+      "edges": [
+        {
+          "source": "n0",
+          "target": "n1"
+        },
+        {
+          "source": "n1",
+          "target": "n2"
+        },
+        {
+          "source": "n2",
+          "target": "n3"
+        },
+        {
+          "source": "n3",
+          "target": "n4",
+          "label": "Yes"
+        },
+        {
+          "source": "n3",
+          "target": "n5",
+          "label": "No"
+        },
+        {
+          "source": "n5",
+          "target": "n6"
+        },
+        {
+          "source": "n6",
+          "target": "n7"
+        },
+        {
+          "source": "n7",
+          "target": "n8"
+        }
+      ]
+    },
+    "POST /api/users/deleted": {
+      "nodes": [
+        {
+          "id": "n0",
+          "type": "route",
+          "name": "POST /api/users/deleted",
+          "file": "src/routes/user.routes.js",
+          "line": 10
+        },
+        {
+          "id": "n1",
+          "name": "express.json()",
+          "type": "middleware",
+          "file": "src/server.js",
+          "line": 5,
+          "note": "From the package express"
+        },
+        {
+          "id": "n2",
+          "name": "validateUser",
+          "type": "middleware",
+          "file": "src/middleware/validateUser.js",
+          "line": 1
+        },
+        {
+          "id": "n3",
+          "type": "condition",
+          "name": "!req.body?.email",
+          "file": "src/middleware/validateUser.js",
+          "line": 2,
+          "code": "if (!req.body?.email)"
+        },
+        {
+          "id": "n4",
+          "type": "response",
+          "name": "Response 400",
+          "status": 400,
+          "note": "res.json()",
+          "file": "src/middleware/validateUser.js",
+          "line": 3,
+          "code": "res.status(400).json({ error: 'email is required' })"
+        },
+        {
+          "id": "n5",
+          "name": "userController.register",
+          "type": "controller",
+          "file": "src/controllers/user.controller.js",
+          "line": 7
+        },
+        {
+          "id": "n6",
+          "type": "service",
+          "name": "userService.create",
+          "file": "src/services/user.service.js",
+          "line": 5,
+          "code": "userService.create(req.body.email)"
+        },
+        {
+          "id": "n7",
+          "type": "code",
+          "name": "Code",
+          "file": "src/services/user.service.js",
+          "line": 6,
+          "code": "const user = { id: users.length + 1, email };\nusers.push(user);\nreturn user;"
+        },
+        {
+          "id": "n8",
+          "type": "response",
+          "name": "Response 201",
+          "status": 201,
+          "note": "res.json()",
+          "file": "src/controllers/user.controller.js",
+          "line": 8,
+          "code": "res.status(201).json(userService.create(req.body.email))"
+        }
+      ],
+      "edges": [
+        {
+          "source": "n0",
+          "target": "n1"
+        },
+        {
+          "source": "n1",
+          "target": "n2"
+        },
+        {
+          "source": "n2",
+          "target": "n3"
+        },
+        {
+          "source": "n3",
+          "target": "n4",
+          "label": "Yes"
+        },
+        {
+          "source": "n3",
+          "target": "n5",
+          "label": "No"
+        },
+        {
+          "source": "n5",
+          "target": "n6"
+        },
+        {
+          "source": "n6",
+          "target": "n7"
+        },
+        {
+          "source": "n7",
+          "target": "n8"
+        }
+      ]
+    }
+  }
 }

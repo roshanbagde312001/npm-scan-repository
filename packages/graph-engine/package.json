@@ -1,0 +1,5 @@
+{
+  "name": "@backend-flow/graph-engine",
+  "version": "0.0.1",
+  "main": "src/index.js"
+}

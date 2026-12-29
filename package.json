@@ -7,5 +7,9 @@
   ],
   "devDependencies": {
     "@babel/parser": "^8.1.9"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "build": "npm run build -w @backend-flow/documentation-ui"
   }
 }
