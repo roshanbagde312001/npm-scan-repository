@@ -1,7 +1,17 @@
 {
   "name": "backend-flow",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "description": "See your Express backend as flowcharts: routes, middleware, conditions and database calls",
+  "license": "MIT",
+  "author": "roshanbagde312001 (https://github.com/roshanbagde312001)",
+  "homepage": "https://github.com/roshanbagde312001/npm-scan-repository#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/roshanbagde312001/npm-scan-repository.git"
+  },
+  "bugs": {
+    "url": "https://github.com/roshanbagde312001/npm-scan-repository/issues"
+  },
   "main": "src/index.js",
   "bin": {
     "backend-flow": "bin/backend-flow.js"

@@ -1,34 +1,48 @@
 # BackendFlow
 
-See your Express backend as a picture. BackendFlow reads your code and shows every route as a flowchart: middleware, controllers, conditions, database calls and responses.
+See your Express backend as flowcharts, on the same port as your server. BackendFlow reads your code and draws every route: middleware, controllers, conditions, database calls and responses.
 
-Everything stays on your computer. Your code is only read. It is never run, changed or uploaded.
+![The flowchart of one route, with its middleware, a condition and its responses](https://raw.githubusercontent.com/roshanbagde312001/npm-scan-repository/main/docs/images/flow.png)
 
-## Use it in your server
+- **A flowchart for every route**, with each `if`, `try/catch` and possible response
+- **An architecture map** of endpoints, middleware, controllers, services and data
+- **Updates by itself** about 2 seconds after you save a file
+- **Private**: your code is only read. It is never run, changed or uploaded
 
-```bash
-npm install backend-flow
-```
+## Quick start
 
-Add two lines to your Express app, before your other `app.use` lines:
+1. Install it in your Express project:
 
-```js
-const express = require('express');
-const backendFlow = require('backend-flow');
+   ```bash
+   npm install backend-flow
+   ```
 
-const app = express();
-app.use('/backend-flow', backendFlow());
-```
+2. Add two lines to your server file, before your other `app.use` lines:
 
-Start your server as usual and open `/backend-flow` on the same port, for example http://localhost:3000/backend-flow.
+   ```js
+   const express = require('express');
+   const backendFlow = require('backend-flow');
+
+   const app = express();
+   app.use('/backend-flow', backendFlow());
+
+   // your middleware and routes
+   app.listen(3000);
+   ```
+
+3. Start your server from the main folder of your project, then open http://localhost:3000/backend-flow (use your own port).
 
 With `import`, write `import backendFlow from 'backend-flow'`.
 
-The page updates by itself about 2 seconds after you save a file, even if the server did not restart. To make your API itself use the new code, run it with `node --watch` or `nodemon`.
+The page shows new code even if the server did not restart. To make your API itself use the new code, run it with `node --watch` or `nodemon`.
 
-Start the server from the main folder of your project, because BackendFlow reads the folder the server was started in.
+## The architecture map
 
-### Who can see it
+![Endpoints connected to their middleware, controllers, services and data](https://raw.githubusercontent.com/roshanbagde312001/npm-scan-repository/main/docs/images/map.png)
+
+Click an endpoint in the sidebar to open its flowchart.
+
+## Who can see the page
 
 The page shows your code, so:
 
@@ -80,3 +94,11 @@ module.exports = {
 ## Requirements
 
 Node.js 22.18 or newer in version 22, or 24.11 and newer.
+
+## Problems and ideas
+
+Open an issue on [GitHub](https://github.com/roshanbagde312001/npm-scan-repository/issues).
+
+## License
+
+[MIT](https://github.com/roshanbagde312001/npm-scan-repository/blob/main/LICENSE). The licenses of the packages inside the dashboard are in `THIRD_PARTY_LICENSES.md`.
